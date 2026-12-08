@@ -29,14 +29,14 @@ String[] postTitles = {
   "YOU WON'T BELIEVE WHAT HAPPENED!",
   "The truth about today's politics...",
   "5 things you need to know today",
-  "THIS CHANGES EVERYTHING!",
-  "Understanding both sides of the debate",
+  "THIS CHANGES EVERYTHING POLITICALLY!",
+  "Understanding both sides of the argument",
   "SHOCKING: Everyone is talking about this!"
 };
 
 String[] postDescriptions = {
-  "An outrageous claim is going viral. Everyone is arguing in the comments!",
-  "A controversial political opinion is getting thousands of reactions.",
+  "An outrageous article is going viral. Everyone is arguing in the comments!",
+  "A controversial opinion is getting thousands of reactions.",
   "Here are some useful facts from reliable sources.",
   "Another dramatic video designed to keep you scrolling.",
   "A balanced explanation with perspectives from different people.",
@@ -44,12 +44,12 @@ String[] postDescriptions = {
 };
 
 String[] creators = {
-  "@viral_daily",
-  "@politics_unfiltered",
-  "@news_explained",
-  "@trendalert",
-  "@the_facts",
-  "@viral_daily"
+  "@sohamwashere",
+  "@elayehwashere",
+  "@dawitwashere",
+  "@sohamwashere",
+  "@dawitwashere",
+  "@elayehwashere"
 };
 
 int[] postColors = {
