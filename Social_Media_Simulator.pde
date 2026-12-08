@@ -1,9 +1,18 @@
+import processing.sound.*;
 
 PImage ceo;
 PImage user;
 PImage ceo_profile;
 PImage ceoHappy;
 PImage ceoAngry;
+PImage depressed_matt;
+PImage happy_matt;
+SoundFile happySound;
+SoundFile angrySound;
+SoundFile scrollSound;
+SoundFile extremeScrolling;
+SoundFile currentLoop = null;
+
 
 int revenue = 50;
 int satisfaction = 50;
@@ -55,6 +64,12 @@ void setup() {
   user = loadImage("user.png");
   ceoHappy = loadImage("happy_ceo.png");
   ceoAngry = loadImage("angry_ceo.png");
+  happy_matt = loadImage("happy_matt.png");
+  depressed_matt = loadImage("depressed_matt.png");
+  happySound = new SoundFile(this, "happy_ceo_sound.mp3");  
+  angrySound = new SoundFile(this, "angry_ceo_sound.mp3");  
+  scrollSound = new SoundFile(this, "scrolling_ sound.mp3");
+  extremeScrolling = new SoundFile(this, "extremeScrolling.mp3");
 }
 
 void draw() {
@@ -66,6 +81,7 @@ void draw() {
     drawCEO();
   } else if (screen == 2) {
     drawUser();
+    updateScrollSound();
   }
 }
 
@@ -177,6 +193,7 @@ void drawUser() {
   fill(255);
   textSize(28);
   text("MATT - THE USER EXPERIENCE", 500, 45);
+  
 
   fill(148, 163, 184);
   textSize(15);
@@ -188,6 +205,12 @@ void drawUser() {
   rect(355, 95, 290, 555, 35);
 
   noStroke();
+  
+  if (polarization >= 60) {
+    image(depressed_matt, 20, 160, 320, 320);
+  } else {
+    image(happy_matt, 20, 160, 320, 320);
+  }
 
   fill(15, 15, 25);
   rect(367, 110, 266, 525, 25);
@@ -384,6 +407,7 @@ void mousePressed() {
       screen = 1;
     } else if (mouseX > 530 && mouseX < 900 && mouseY > 200 && mouseY < 600) {
       screen = 2;
+      stopSounds();       
     }
     return;
   }
@@ -398,6 +422,7 @@ void mousePressed() {
       userPolarization = 85;
 
       feedback = "Profits rise, but political divisions deepen.";
+      playRevenueSound();
     }
 
     if (mouseX > 50 && mouseX < 520 && mouseY > 345 && mouseY < 395) {
@@ -408,6 +433,7 @@ void mousePressed() {
       userPolarization = 20;
 
       feedback = "Public trust improves, but profits decline.";
+      playRevenueSound();
     }
   }
 
@@ -423,6 +449,7 @@ void keyPressed() {
 
   if (key == 'b' || key == 'B') {
     screen = 0;
+    stopSounds();
   }
 
   if (key == 'r' || key == 'R') {
@@ -481,4 +508,40 @@ void drawMenu() {
   textSize(16);
   text("Your outrage. My paycheck.", 285, 565);
   text("Just five more minutes...", 715, 565);
+}
+
+void stopSounds() {
+  happySound.stop();
+  angrySound.stop();
+  scrollSound.stop();
+  extremeScrolling.stop();
+  extremeScrolling.stop();
+  currentLoop = null;
+}
+
+void playRevenueSound() {
+  stopSounds();  // prevents clips from piling up
+
+  if (revenue > 50) {
+    happySound.play();
+  } else if (revenue < 50) {
+    angrySound.play();
+  }
+}
+void updateScrollSound() {
+  SoundFile wanted;
+
+  if (polarization >= 60) {
+    wanted = extremeScrolling;  // red
+  } else {
+    wanted = scrollSound;       // green
+  }
+
+  if (wanted != currentLoop) {
+    if (currentLoop != null) {
+      currentLoop.stop();
+    }
+    wanted.loop();
+    currentLoop = wanted;
+  }
 }
